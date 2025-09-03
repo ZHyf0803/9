@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高一九班</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 加载动画样式 */
+        .loader {
+            border-top-color: #ffffff;
+            animation: spinner 0.8s linear infinite;
+        }
+        
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 页面淡入动画 */
+        .fade-in {
+            animation: fadeIn 1.2s ease-in-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 按钮悬停效果 */
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-cover bg-center min-h-screen flex items-center justify-center overflow-hidden" style="background-image: url('https://picsum.photos/id/175/1920/1080'); background-color: rgba(0,0,0,0.5); background-blend-mode: overlay;">
+    <!-- 加载动画 -->
+    <div id="loader" class="fixed inset-0 flex items-center justify-center bg-black z-50">
+        <div class="loader w-16 h-16 border-4 border-gray-700 rounded-full"></div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div id="content" class="text-center text-white opacity-0 px-4">
+        <h1 class="text-5xl md:text-7xl font-bold mb-8 tracking-wider drop-shadow-lg">高一九班</h1>
+        <a href="https://www.bilibili.com/video/BV1UT42167xb/?spm_id_from=333.337.search-card.all.click&vd_source=92621030aef0bbb19625c3d26731647d" 
+           class="btn-hover inline-block bg-white/20 backdrop-blur-sm text-white font-medium py-3 px-8 rounded-full border border-white/40 text-lg transition-all">
+            <i class="fa-solid fa-arrow-right mr-2"></i>查看详情
+        </a>
+    </div>
+
+    <script>
+        // 页面加载完成后执行
+        window.addEventListener('load', function() {
+            // 显示加载动画2秒后隐藏
+            setTimeout(function() {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                loader.style.pointerEvents = 'none';
+                
+                // 显示主内容并添加淡入效果
+                const content = document.getElementById('content');
+                content.classList.add('fade-in');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
